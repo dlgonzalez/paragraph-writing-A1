@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Daily Routine — Paragraph Writing</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0e1628;
+  --panel: #151f35;
+  --card: #1c2b47;
+  --card2: #223155;
+  --gold: #f5c842;
+  --gold2: #e8a020;
+  --teal: #38d9c0;
+  --coral: #ff6b6b;
+  --green: #4ade80;
+  --text: #e8eaf0;
+  --muted: #7a8aaa;
+  --border: #2d3f60;
+  --input-bg: #0e1628;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Source Sans 3', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  padding: 24px 16px 60px;
+  background-image:
+    radial-gradient(ellipse at 80% 5%, #f5c84218 0%, transparent 40%),
+    radial-gradient(ellipse at 5% 95%, #38d9c015 0%, transparent 40%);
+}
+
+/* ── Header ── */
+header { text-align: center; margin-bottom: 28px; }
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem; font-weight: 800;
+  color: var(--gold); line-height: 1.15; margin-bottom: 6px;
+}
+.tagline { color: var(--muted); font-size: 0.88rem; }
+
+/* ── Tab nav ── */
+.tabs {
+  display: flex; gap: 6px; justify-content: center;
+  margin-bottom: 24px; flex-wrap: wrap;
+}
+.tab {
+  padding: 9px 22px; border-radius: 50px;
+  border: 2px solid var(--border);
+  background: var(--panel);
+  font-family: 'Source Sans 3', sans-serif;
+  font-weight: 700; font-size: 0.88rem;
+  color: var(--muted); cursor: pointer;
+  transition: all 0.2s;
+}
+.tab:hover { border-color: var(--gold); color: var(--gold); }
+.tab.active { background: var(--gold); border-color: var(--gold); color: #0e1628; }
+
+/* ── Sections ── */
+.section { display: none; max-width: 720px; margin: 0 auto; }
+.section.active { display: block; animation: fade-up 0.35s ease; }
+@keyframes fade-up { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+
+/* ── Sequencer chip strip ── */
+.seq-strip {
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 18px;
+  margin-bottom: 20px;
+}
+.seq-title {
+  font-size: 0.7rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 2px; color: var(--teal); margin-bottom: 10px;
+}
+.seq-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  background: var(--card2); border: 2px solid var(--border);
+  border-radius: 50px; padding: 5px 14px;
+  font-size: 0.82rem; font-weight: 700; color: var(--gold);
+  cursor: pointer; transition: all 0.15s; user-select: none;
+}
+.chip:hover { border-color: var(--gold); background: #f5c84215; transform: scale(1.05); }
+.chip:active { transform: scale(0.97); }
+.chip-meaning { font-size: 0.7rem; color: var(--muted); font-weight: 400; }
+
+/* ── MODEL paragraph (tab 1) ── */
+.model-card {
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: 16px;
+  padding: 22px 24px;
+  margin-bottom: 20px;
+  position: relative;
+}
+.model-label {
+  font-size: 0.7rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 2px; color: var(--gold); margin-bottom: 14px;
+}
+.model-paragraph {
+  font-size: 1rem; line-height: 1.9; color: var(--text);
+}
+.seq-word {
+  background: #f5c84222;
+  border: 1px solid #f5c84255;
+  border-radius: 4px;
+  padding: 1px 6px;
+  color: var(--gold);
+  font-weight: 700;
+}
+.pos { color: var(--teal); font-weight: 700; }
+.neg { color: var(--coral); font-weight: 700; }
+
+.annotation-box {
+  background: var(--card2);
+  border-left: 4px solid var(--teal);
+  border-radius: 0 10px 10px 0;
+  padding: 12px 16px;
+  margin-top: 16px;
+  font-size: 0.83rem;
+  line-height: 1.7;
+  color: var(--muted);
+}
+.annotation-box strong { color: var(--teal); }
+
+/* ── GUIDED FRAME (tab 2) ── */
+.frame-intro {
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 18px;
+  margin-bottom: 18px;
+  font-size: 0.88rem;
+  line-height: 1.7;
+  color: var(--muted);
+}
+.frame-intro strong { color: var(--text); }
+
+.frame-card {
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: 16px;
+  padding: 22px 24px;
+  margin-bottom: 16px;
+}
+.frame-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem; color: var(--gold);
+  margin-bottom: 16px;
+}
+
+/* Sentence builder rows */
+.sent-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+.sent-row:last-child { margin-bottom: 0; }
+
+.seq-label {
+  background: var(--gold);
+  color: #0e1628;
+  border-radius: 6px;
+  padding: 5px 12px;
+  font-weight: 800;
+  font-size: 0.82rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+.seq-label.optional {
+  background: var(--border);
+  color: var(--muted);
+}
+
+.sent-input {
+  flex: 1;
+  min-width: 180px;
+  background: var(--input-bg);
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 0.9rem;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.2s;
+  resize: none;
+}
+.sent-input:focus { border-color: var(--gold); }
+.sent-input::placeholder { color: var(--muted); font-style: italic; }
+
+.hint-text {
+  width: 100%;
+  font-size: 0.75rem;
+  color: var(--muted);
+  padding-left: 4px;
+  margin-top: -8px;
+  font-style: italic;
+}
+
+/* Preview */
+.preview-wrap { margin-top: 20px; }
+.preview-label {
+  font-size: 0.7rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 2px; color: var(--teal); margin-bottom: 10px;
+}
+.preview-box {
+  background: var(--input-bg);
+  border: 2px dashed var(--border);
+  border-radius: 12px;
+  padding: 18px 20px;
+  font-size: 0.95rem;
+  line-height: 1.9;
+  color: var(--text);
+  min-height: 80px;
+  transition: border-color 0.3s;
+}
+.preview-box.has-content { border-color: var(--teal); border-style: solid; }
+.preview-seq { color: var(--gold); font-weight: 700; }
+
+.btn-row { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+.btn {
+  padding: 10px 24px; border-radius: 50px; border: none;
+  font-family: 'Source Sans 3', sans-serif; font-weight: 700;
+  font-size: 0.9rem; cursor: pointer; transition: all 0.2s;
+}
+.btn-copy { background: var(--teal); color: #0e1628; }
+.btn-copy:hover { transform: scale(1.04); box-shadow: 0 0 14px #38d9c050; }
+.btn-clear { background: var(--border); color: var(--muted); }
+.btn-clear:hover { background: var(--card2); color: var(--text); }
+
+.copy-toast {
+  display: inline-block;
+  font-size: 0.8rem; color: var(--green);
+  font-weight: 700; margin-left: 8px;
+  opacity: 0; transition: opacity 0.3s;
+}
+.copy-toast.show { opacity: 1; }
+
+/* Word count */
+.wc { font-size: 0.75rem; color: var(--muted); margin-top: 6px; text-align: right; }
+
+/* Checklist */
+.checklist {
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  padding: 16px 20px;
+  margin-top: 20px;
+}
+.check-title {
+  font-size: 0.7rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 2px; color: var(--coral); margin-bottom: 12px;
+}
+.check-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 7px 0; border-bottom: 1px solid var(--border);
+  cursor: pointer; font-size: 0.87rem;
+}
+.check-item:last-child { border-bottom: none; }
+.check-box {
+  width: 20px; height: 20px; border-radius: 5px;
+  border: 2px solid var(--border); flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.8rem; transition: all 0.2s;
+}
+.check-item.checked .check-box {
+  background: var(--green); border-color: var(--green); color: #0e1628;
+}
+.check-item.checked .check-label { text-decoration: line-through; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>✍️ My Daily Routine</h1>
+  <p class="tagline">Paragraph Writing — Present Simple + Sequencers</p>
+</header>
+
+<div class="tabs">
+  <button class="tab active" onclick="showTab('model')">📖 Read the Model</button>
+  <button class="tab" onclick="showTab('frame')">✏️ Write Your Paragraph</button>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     TAB 1 — MODEL
+════════════════════════════════════════════ -->
+<div class="section active" id="sec-model">
+
+  <div class="seq-strip">
+    <div class="seq-title">📌 Sequencing words — click to see meaning</div>
+    <div class="seq-chips">
+      <div class="chip" onclick="toggleMeaning(this,'Use this for the FIRST thing.')">First, <span class="chip-meaning"></span></div>
+      <div class="chip" onclick="toggleMeaning(this,'Use this for the SECOND thing.')">Then, <span class="chip-meaning"></span></div>
+      <div class="chip" onclick="toggleMeaning(this,'Use this for the NEXT thing in the sequence.')">After that, <span class="chip-meaning"></span></div>
+      <div class="chip" onclick="toggleMeaning(this,'Use this to say something happens at the same time or just after.')">Next, <span class="chip-meaning"></span></div>
+      <div class="chip" onclick="toggleMeaning(this,'Use this for contrast — something surprising or different.')">However, <span class="chip-meaning"></span></div>
+      <div class="chip" onclick="toggleMeaning(this,'Use this for the LAST thing.')">Finally, <span class="chip-meaning"></span></div>
+      <div class="chip" onclick="toggleMeaning(this,'Use this to say something happens every day without exception.')">Every day, <span class="chip-meaning"></span></div>
+      <div class="chip" onclick="toggleMeaning(this,'Use this to say when — at a specific time.')">In the morning / evening, <span class="chip-meaning"></span></div>
+    </div>
+  </div>
+
+  <div class="model-card">
+    <div class="model-label">📖 Model Paragraph — Read carefully!</div>
+    <div class="model-paragraph">
+      <span class="seq-word">Every day</span>, my routine is the same. <span class="seq-word">First</span>, I <span class="pos">wake up</span> at seven o'clock and I <span class="pos">have</span> breakfast. I <span class="pos">eat</span> toast and I <span class="pos">drink</span> orange juice. I <span class="neg">don't drink</span> coffee — I <span class="neg">don't like</span> it!
+      <br><br>
+      <span class="seq-word">After that</span>, I <span class="pos">get</span> dressed and I <span class="pos">go</span> to school. I <span class="pos">walk</span> to school because I <span class="neg">don't live</span> far. <span class="seq-word">Next</span>, I <span class="pos">have</span> classes from eight to two. <span class="seq-word">However</span>, on Fridays I <span class="neg">don't have</span> school in the afternoon — I <span class="pos">love</span> Fridays!
+      <br><br>
+      <span class="seq-word">In the evening</span>, I <span class="pos">do</span> my homework and I <span class="pos">watch</span> TV with my family. <span class="seq-word">Finally</span>, I <span class="pos">go</span> to bed at ten o'clock. My routine is simple, but I <span class="pos">like</span> it!
+    </div>
+    <div class="annotation-box">
+      <strong>Notice:</strong> The paragraph uses <strong>sequencers</strong> (highlighted in gold) to connect the sentences. It mixes <strong>positive</strong> sentences (teal) and <strong>negative</strong> sentences (red). The ending gives a personal opinion — a great way to finish! ✨
+    </div>
+  </div>
+
+  <div style="text-align:center;margin-top:10px;">
+    <button class="tab" style="border-color:var(--gold);color:var(--gold)" onclick="showTab('frame')">Ready? Now write yours! ✏️ →</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     TAB 2 — GUIDED FRAME
+════════════════════════════════════════════ -->
+<div class="section" id="sec-frame">
+
+  <div class="frame-intro">
+    <strong>Use your 15 sentences as your raw material.</strong> Pick the best ones, add sequencers from the list above, and build your paragraph sentence by sentence below. Your paragraph will appear live in the preview at the bottom!
+  </div>
+
+  <div class="seq-strip">
+    <div class="seq-title">📌 Sequencing words — click to copy into a sentence</div>
+    <div class="seq-chips" id="copy-chips">
+      <div class="chip" onclick="copySeq('First, ')">First,</div>
+      <div class="chip" onclick="copySeq('Then, ')">Then,</div>
+      <div class="chip" onclick="copySeq('After that, ')">After that,</div>
+      <div class="chip" onclick="copySeq('Next, ')">Next,</div>
+      <div class="chip" onclick="copySeq('However, ')">However,</div>
+      <div class="chip" onclick="copySeq('Finally, ')">Finally,</div>
+      <div class="chip" onclick="copySeq('Every day, ')">Every day,</div>
+      <div class="chip" onclick="copySeq('In the morning, ')">In the morning,</div>
+      <div class="chip" onclick="copySeq('In the evening, ')">In the evening,</div>
+    </div>
+    <div style="font-size:0.73rem;color:var(--muted);margin-top:8px;">💡 Click a sequencer to copy it, then paste it at the start of a sentence box below.</div>
+  </div>
+
+  <div class="frame-card">
+    <div class="frame-title">🗒️ Build your paragraph — one sentence at a time</div>
+
+    <!-- Opening sentence -->
+    <div class="sent-row">
+      <div class="seq-label">Opening</div>
+      <textarea class="sent-input" id="s0" rows="2"
+        placeholder="Introduce your routine — e.g. Every day, my routine is the same."
+        oninput="updatePreview()"></textarea>
+    </div>
+    <div class="hint-text">💡 Use: Every day… / My name is… and every day I…</div>
+
+    <!-- Sentences 1–2: morning -->
+    <div class="sent-row" style="margin-top:8px">
+      <div class="seq-label">First,</div>
+      <textarea class="sent-input" id="s1" rows="2"
+        placeholder="Your first morning action — e.g. I wake up at 7 o'clock."
+        oninput="updatePreview()"></textarea>
+    </div>
+
+    <div class="sent-row">
+      <div class="seq-label optional">+ add</div>
+      <textarea class="sent-input" id="s2" rows="2"
+        placeholder="Add another morning sentence — e.g. I eat toast and drink juice."
+        oninput="updatePreview()"></textarea>
+    </div>
+    <div class="hint-text">💡 You can add a negative sentence here — e.g. I don't drink coffee.</div>
+
+    <!-- Sentence 3: transition -->
+    <div class="sent-row" style="margin-top:8px">
+      <div class="seq-label">After that,</div>
+      <textarea class="sent-input" id="s3" rows="2"
+        placeholder="What do you do next? — e.g. I go to school."
+        oninput="updatePreview()"></textarea>
+    </div>
+
+    <!-- Sentence 4 -->
+    <div class="sent-row">
+      <div class="seq-label">Then,</div>
+      <textarea class="sent-input" id="s4" rows="2"
+        placeholder="Next activity — e.g. I have classes from 8 to 2."
+        oninput="updatePreview()"></textarea>
+    </div>
+    <div class="hint-text">💡 Try adding a negative — e.g. However, I don't like Mondays!</div>
+
+    <!-- Sentence 5: contrast -->
+    <div class="sent-row" style="margin-top:8px">
+      <div class="seq-label optional">However,</div>
+      <textarea class="sent-input" id="s5" rows="2"
+        placeholder="(Optional) Add a contrast or negative — e.g. I don't have school on Saturdays."
+        oninput="updatePreview()"></textarea>
+    </div>
+
+    <!-- Evening -->
+    <div class="sent-row" style="margin-top:8px">
+      <div class="seq-label">In the evening,</div>
+      <textarea class="sent-input" id="s6" rows="2"
+        placeholder="Evening routine — e.g. I do my homework and watch TV."
+        oninput="updatePreview()"></textarea>
+    </div>
+
+    <!-- Final -->
+    <div class="sent-row" style="margin-top:8px">
+      <div class="seq-label">Finally,</div>
+      <textarea class="sent-input" id="s7" rows="2"
+        placeholder="Last action of the day — e.g. I go to bed at 10pm."
+        oninput="updatePreview()"></textarea>
+    </div>
+
+    <!-- Closing opinion -->
+    <div class="sent-row" style="margin-top:8px">
+      <div class="seq-label">Closing</div>
+      <textarea class="sent-input" id="s8" rows="2"
+        placeholder="Give your opinion! — e.g. I love my routine / My routine is boring but I like it!"
+        oninput="updatePreview()"></textarea>
+    </div>
+    <div class="hint-text">💡 End with how you FEEL about your routine. Use: I love / I like / I don't like…</div>
+  </div>
+
+  <!-- Live preview -->
+  <div class="preview-wrap">
+    <div class="preview-label">👁 Live preview — your paragraph</div>
+    <div class="preview-box" id="preview-box">Start typing above and your paragraph will appear here…</div>
+    <div class="wc" id="wc">0 words</div>
+    <div class="btn-row">
+      <button class="btn btn-copy" onclick="copyText()">📋 Copy paragraph</button>
+      <button class="btn btn-clear" onclick="clearAll()">🗑 Clear all</button>
+      <span class="copy-toast" id="copy-toast">Copied! ✅</span>
+    </div>
+  </div>
+
+  <!-- Self-check checklist -->
+  <div class="checklist">
+    <div class="check-title">✅ Self-check before you finish</div>
+    <div class="check-item" onclick="toggleCheck(this)">
+      <div class="check-box"></div>
+      <div class="check-label">I used at least 3 sequencing words (First, Then, After that…)</div>
+    </div>
+    <div class="check-item" onclick="toggleCheck(this)">
+      <div class="check-box"></div>
+      <div class="check-label">I have at least 2 POSITIVE sentences (I eat / She goes…)</div>
+    </div>
+    <div class="check-item" onclick="toggleCheck(this)">
+      <div class="check-box"></div>
+      <div class="check-label">I have at least 1 NEGATIVE sentence (I don't… / She doesn't…)</div>
+    </div>
+    <div class="check-item" onclick="toggleCheck(this)">
+      <div class="check-box"></div>
+      <div class="check-label">All my verbs are correct (he/she/it → +s)</div>
+    </div>
+    <div class="check-item" onclick="toggleCheck(this)">
+      <div class="check-box"></div>
+      <div class="check-label">My paragraph has an opening and a closing sentence</div>
+    </div>
+    <div class="check-item" onclick="toggleCheck(this)">
+      <div class="check-box"></div>
+      <div class="check-label">I gave my personal opinion at the end</div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── Tabs ──────────────────────────────────────────────────
+function showTab(name) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('sec-' + name).classList.add('active');
+  document.querySelectorAll('.tab')[name === 'model' ? 0 : 1].classList.add('active');
+}
+
+// ── Sequencer meaning toggle (model tab) ─────────────────
+function toggleMeaning(el, meaning) {
+  const span = el.querySelector('.chip-meaning');
+  if (span.textContent) {
+    span.textContent = '';
+  } else {
+    span.textContent = ' — ' + meaning;
+  }
+}
+
+// ── Copy sequencer to clipboard ───────────────────────────
+function copySeq(text) {
+  navigator.clipboard.writeText(text).catch(() => {});
+  // Brief flash on chip
+  event.target.closest('.chip').style.background = '#f5c84230';
+  setTimeout(() => event.target.closest('.chip').style.background = '', 400);
+}
+
+// ── Build preview paragraph ───────────────────────────────
+const seqMap = {
+  s0: '',
+  s1: 'First, ',
+  s2: '',
+  s3: 'After that, ',
+  s4: 'Then, ',
+  s5: 'However, ',
+  s6: 'In the evening, ',
+  s7: 'Finally, ',
+  s8: '',
+};
+
+function updatePreview() {
+  const ids = ['s0','s1','s2','s3','s4','s5','s6','s7','s8'];
+  let parts = [];
+
+  ids.forEach(id => {
+    const val = document.getElementById(id).value.trim();
+    if (!val) return;
+    const seq = seqMap[id];
+    // If the user already started with the sequencer, don't double it
+    const alreadyHasSeq = seq && val.toLowerCase().startsWith(seq.toLowerCase().trim());
+    const sentence = alreadyHasSeq ? val : (seq + val);
+    // Ensure sentence ends with punctuation
+    const ended = /[.!?]$/.test(sentence) ? sentence : sentence + '.';
+    parts.push(ended);
+  });
+
+  const box = document.getElementById('preview-box');
+  if (parts.length === 0) {
+    box.innerHTML = 'Start typing above and your paragraph will appear here…';
+    box.classList.remove('has-content');
+    document.getElementById('wc').textContent = '0 words';
+    return;
+  }
+
+  // Group into 2–3 sentence visual paragraphs
+  let html = '';
+  parts.forEach((p, i) => {
+    // Highlight sequencer words in the preview
+    const highlighted = p.replace(
+      /^(First,|Then,|After that,|Next,|However,|Finally,|Every day,|In the morning,|In the evening,)/i,
+      '<span class="preview-seq">$1</span>'
+    );
+    html += highlighted + ' ';
+    if (i === 1 || i === 4 || i === 6) html += '<br><br>';
+  });
+
+  box.innerHTML = html.trim();
+  box.classList.add('has-content');
+
+  // Word count
+  const words = parts.join(' ').replace(/<[^>]+>/g,'').split(/\s+/).filter(Boolean).length;
+  document.getElementById('wc').textContent = `${words} word${words !== 1 ? 's' : ''}`;
+}
+
+// ── Copy paragraph ────────────────────────────────────────
+function copyText() {
+  const ids = ['s0','s1','s2','s3','s4','s5','s6','s7','s8'];
+  let parts = [];
+  ids.forEach(id => {
+    const val = document.getElementById(id).value.trim();
+    if (!val) return;
+    const seq = seqMap[id];
+    const alreadyHasSeq = seq && val.toLowerCase().startsWith(seq.toLowerCase().trim());
+    const sentence = alreadyHasSeq ? val : (seq + val);
+    const ended = /[.!?]$/.test(sentence) ? sentence : sentence + '.';
+    parts.push(ended);
+  });
+  navigator.clipboard.writeText(parts.join(' ')).then(() => {
+    const toast = document.getElementById('copy-toast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2000);
+  });
+}
+
+// ── Clear all ─────────────────────────────────────────────
+function clearAll() {
+  ['s0','s1','s2','s3','s4','s5','s6','s7','s8'].forEach(id => {
+    document.getElementById(id).value = '';
+  });
+  updatePreview();
+  document.querySelectorAll('.check-item').forEach(el => el.classList.remove('checked'));
+}
+
+// ── Checklist ─────────────────────────────────────────────
+function toggleCheck(el) {
+  el.classList.toggle('checked');
+  el.querySelector('.check-box').textContent = el.classList.contains('checked') ? '✓' : '';
+}
+</script>
+</body>
+</html>
